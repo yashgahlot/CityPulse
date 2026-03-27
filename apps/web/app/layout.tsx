@@ -4,7 +4,7 @@ import { AuthProvider } from "@/components/layout/auth-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Harborview Municipal OS",
+  title: "CityPulse",
   description: "Municipal Service Request & Operations Management System",
 };
 

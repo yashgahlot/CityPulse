@@ -53,7 +53,7 @@ export function DashboardShell({
                 Municipal OS
               </div>
               <div className="mt-3 font-display text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.04em]">
-                Harborview MOMS
+                CityPulse
               </div>
               <div className="mt-3 max-w-xs text-sm leading-6 text-white/68">
                 Internal coordination for resident issues, field operations, and citywide oversight.

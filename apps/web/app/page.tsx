@@ -222,14 +222,14 @@ export default function HomePage() {
           <header className="home-reveal flex flex-wrap items-center justify-between gap-6">
             <div className="flex items-center gap-4">
               <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-sm font-semibold tracking-[0.22em] text-white">
-                HM
+                CP
               </div>
               <div>
                 <div className={heroLabelClass}>
                   Municipal Service Operations
                 </div>
                 <div className="mt-1 font-display text-[1.9rem] font-semibold tracking-[-0.05em] text-white">
-                  Harborview MOMS
+                  CityPulse
                 </div>
               </div>
             </div>
