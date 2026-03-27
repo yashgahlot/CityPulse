@@ -21,7 +21,7 @@ export function RequestTimeline({ status }: { status: RequestStatus }) {
             <div className="text-xs font-medium uppercase tracking-[0.16em]">
               Stage {index + 1}
             </div>
-            <div className="mt-3 max-w-full text-[clamp(0.95rem,1.1vw,1.28rem)] font-semibold capitalize leading-tight tracking-[-0.02em] [word-break:normal]">
+            <div className="-ml-0.5 mt-3 max-w-full text-[clamp(0.92rem,1vw,1.18rem)] font-semibold capitalize leading-tight tracking-[-0.02em] [word-break:normal]">
               {formatStatus(step)}
             </div>
           </div>
