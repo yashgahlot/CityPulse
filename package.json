@@ -1,0 +1,17 @@
+{
+  "name": "municipal-service-request-operations-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/api"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace apps/web run dev",
+    "dev:api": "npm --workspace apps/api run dev",
+    "build:web": "npm --workspace apps/web run build",
+    "build:api": "npm --workspace apps/api run build",
+    "lint:web": "npm --workspace apps/web run lint",
+    "typecheck:api": "npm --workspace apps/api run typecheck"
+  }
+}
