@@ -2,6 +2,26 @@ import type { AuthResponse } from "./types";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
+function getApiUrl() {
+  if (typeof window === "undefined") {
+    return API_URL;
+  }
+
+  try {
+    const targetUrl = new URL(API_URL, window.location.origin);
+    const isLocalTarget =
+      targetUrl.hostname === "localhost" || targetUrl.hostname === "127.0.0.1";
+
+    if (isLocalTarget && targetUrl.origin !== window.location.origin) {
+      return "/api/proxy";
+    }
+  } catch {
+    return API_URL;
+  }
+
+  return API_URL;
+}
+
 export class ApiError extends Error {
   status: number;
   details?: unknown;
@@ -38,12 +58,23 @@ export async function apiFetch<T>(
     requestBody = JSON.stringify(json);
   }
 
-  const response = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers: requestHeaders,
-    body: requestBody,
-    cache: options.cache ?? "no-store",
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(`${getApiUrl()}${path}`, {
+      ...options,
+      headers: requestHeaders,
+      body: requestBody,
+      cache: options.cache ?? "no-store",
+    });
+  } catch (error) {
+    throw new ApiError(
+      error instanceof Error
+        ? "Unable to reach the backend service right now."
+        : "Unable to complete the request right now.",
+      0,
+    );
+  }
 
   const payload = await response.json().catch(() => null);
 

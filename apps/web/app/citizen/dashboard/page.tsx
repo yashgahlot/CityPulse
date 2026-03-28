@@ -2,6 +2,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
+import { mergeSelectedRequest } from "@/lib/request-selection";
 import type {
   NotificationItem,
   RequestListResponse,
@@ -44,7 +45,10 @@ export default function CitizenDashboardPage() {
       setNotifications(notificationResponse.data);
       const firstRequest = requestResponse.data[0] ?? null;
       setSelected((current) =>
-        requestResponse.data.find((entry) => entry.id === current?.id) ?? firstRequest,
+        mergeSelectedRequest(
+          current,
+          requestResponse.data.find((entry) => entry.id === current?.id) ?? firstRequest,
+        ),
       );
     } catch (issue) {
       setError(
@@ -133,7 +137,7 @@ export default function CitizenDashboardPage() {
               requests={requests}
               selectedId={selected?.id}
               onSelect={(request) => {
-                setSelected(request);
+                setSelected((current) => mergeSelectedRequest(current, request));
                 void loadRequestDetail(request.id);
               }}
               showDepartment={true}

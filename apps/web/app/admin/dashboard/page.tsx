@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
+import { mergeSelectedRequest } from "@/lib/request-selection";
 import type {
   AnalyticsSnapshot,
   Department,
@@ -55,9 +56,12 @@ export default function AdminDashboardPage() {
       setAnalytics(analyticsResponse);
       setRequests(requestResponse.data);
       setSelected((current) =>
-        requestResponse.data.find((entry) => entry.id === current?.id) ??
-        requestResponse.data[0] ??
-        null,
+        mergeSelectedRequest(
+          current,
+          requestResponse.data.find((entry) => entry.id === current?.id) ??
+            requestResponse.data[0] ??
+            null,
+        ),
       );
       setUsers(userResponse.data);
       setDepartments(departmentResponse.data);
@@ -171,7 +175,7 @@ export default function AdminDashboardPage() {
                 requests={requests}
                 selectedId={selected?.id}
                 onSelect={(request) => {
-                  setSelected(request);
+                  setSelected((current) => mergeSelectedRequest(current, request));
                   void loadRequestDetail(request.id);
                 }}
                 showCitizen

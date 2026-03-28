@@ -2,6 +2,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useState } from "react";
 import { ApiError, apiFetch } from "@/lib/api";
+import { mergeSelectedRequest } from "@/lib/request-selection";
 import type {
   NotificationItem,
   RequestListResponse,
@@ -45,9 +46,12 @@ export default function StaffDashboardPage() {
       setRequests(requestResponse.data);
       setNotifications(notificationResponse.data);
       setSelected((current) =>
-        requestResponse.data.find((entry) => entry.id === current?.id) ??
-        requestResponse.data[0] ??
-        null,
+        mergeSelectedRequest(
+          current,
+          requestResponse.data.find((entry) => entry.id === current?.id) ??
+            requestResponse.data[0] ??
+            null,
+        ),
       );
     } catch (issue) {
       setError(
@@ -153,7 +157,7 @@ export default function StaffDashboardPage() {
               requests={requests}
               selectedId={selected?.id}
               onSelect={(request) => {
-                setSelected(request);
+                setSelected((current) => mergeSelectedRequest(current, request));
                 void loadRequestDetail(request.id);
               }}
             />
