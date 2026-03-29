@@ -1,3 +1,4 @@
+import os from "node:os";
 import path from "node:path";
 import dotenv from "dotenv";
 
@@ -5,6 +6,15 @@ dotenv.config();
 
 const resolveUploadDir = () => {
   const configuredDir = process.env.UPLOAD_DIR ?? "uploads";
+
+  if (path.isAbsolute(configuredDir)) {
+    return configuredDir;
+  }
+
+  if (process.env.VERCEL) {
+    return path.join(os.tmpdir(), configuredDir);
+  }
+
   return path.resolve(process.cwd(), configuredDir);
 };
 

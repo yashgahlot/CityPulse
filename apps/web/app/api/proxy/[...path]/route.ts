@@ -1,9 +1,10 @@
 import type { NextRequest } from "next/server";
 
+const DEFAULT_LOCAL_API_URL = "http://localhost:4000";
 const API_SERVER_URL =
   process.env.API_SERVER_URL ??
   process.env.NEXT_PUBLIC_API_URL ??
-  "http://localhost:4000";
+  (process.env.NODE_ENV === "development" ? DEFAULT_LOCAL_API_URL : "");
 
 const METHODS_WITH_BODY = new Set(["PATCH", "POST", "PUT", "DELETE"]);
 
@@ -13,6 +14,16 @@ async function proxyRequest(
   request: NextRequest,
   { params }: { params: Promise<{ path: string[] }> },
 ) {
+  if (!API_SERVER_URL) {
+    return Response.json(
+      {
+        message:
+          "Backend API URL is not configured. Set API_SERVER_URL and NEXT_PUBLIC_API_URL in the frontend deployment.",
+      },
+      { status: 503 },
+    );
+  }
+
   const { path } = await params;
   const incomingUrl = new URL(request.url);
   const normalizedPath = path.join("/");
@@ -38,7 +49,20 @@ async function proxyRequest(
     init.body = await request.arrayBuffer();
   }
 
-  const response = await fetch(targetUrl, init);
+  let response: Response;
+
+  try {
+    response = await fetch(targetUrl, init);
+  } catch {
+    return Response.json(
+      {
+        message:
+          "Unable to reach the backend service. Check that API_SERVER_URL points to the deployed API.",
+      },
+      { status: 503 },
+    );
+  }
+
   const responseHeaders = new Headers(response.headers);
 
   responseHeaders.delete("content-encoding");

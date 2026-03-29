@@ -1,8 +1,14 @@
 import type { AuthResponse } from "./types";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL ??
+  (process.env.NODE_ENV === "development" ? "http://localhost:4000" : "");
 
 function getApiUrl() {
+  if (!API_URL) {
+    return "/api/proxy";
+  }
+
   if (typeof window === "undefined") {
     return API_URL;
   }
