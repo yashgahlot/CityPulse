@@ -5,7 +5,7 @@ import { env } from "./config/env.js";
 import { errorHandler, notFoundHandler } from "./middleware/error.middleware.js";
 import { apiRouter } from "./routes/index.js";
 
-export const app = express();
+const app = express();
 
 app.use(
   cors({
@@ -28,3 +28,6 @@ app.get("/health", (_req, res) => {
 app.use("/api", apiRouter);
 app.use(notFoundHandler);
 app.use(errorHandler);
+
+export { app };
+export default app;
