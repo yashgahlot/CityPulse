@@ -127,8 +127,8 @@ export default function AdminDashboardPage() {
         ) : null}
 
         {analytics ? (
-          <div className="grid gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(0,0.95fr)] xl:items-stretch">
-            <section className="panel h-full space-y-5 overflow-hidden xl:col-span-1">
+          <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_minmax(0,0.95fr)] xl:items-stretch">
+            <section className="panel min-w-0 h-full space-y-5 overflow-hidden xl:col-span-1">
               <div className="eyebrow">Category mix</div>
               <h2 className="section-title">Request volume by category</h2>
               <p className="text-sm leading-6 text-civic-slate">
@@ -138,7 +138,7 @@ export default function AdminDashboardPage() {
                 <BarChart data={analytics.byCategory} />
               </div>
             </section>
-            <section className="panel h-full space-y-5 overflow-hidden xl:col-span-1">
+            <section className="panel min-w-0 h-full space-y-5 overflow-hidden xl:col-span-1">
               <div className="eyebrow">Department split</div>
               <h2 className="section-title">Requests per department</h2>
               <p className="text-sm leading-6 text-civic-slate">
@@ -148,7 +148,7 @@ export default function AdminDashboardPage() {
                 <PieChart data={analytics.byDepartment} />
               </div>
             </section>
-            <section className="panel h-full space-y-5 overflow-hidden xl:col-span-1">
+            <section className="panel min-w-0 h-full space-y-5 overflow-hidden xl:col-span-1">
               <div className="eyebrow">Incoming trend</div>
               <h2 className="section-title">Seven-day request pattern</h2>
               <p className="text-sm leading-6 text-civic-slate">
@@ -161,9 +161,9 @@ export default function AdminDashboardPage() {
           </div>
         ) : null}
 
-        <div className="grid gap-8 xl:grid-cols-[minmax(340px,0.82fr)_minmax(420px,1.18fr)] xl:items-start">
-          <div className="space-y-8">
-            <section className="panel space-y-6 overflow-hidden">
+        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] xl:items-start">
+          <div className="min-w-0 space-y-8">
+            <section className="panel min-w-0 space-y-6 overflow-hidden">
               <div>
                 <div className="eyebrow">Operational queue</div>
                 <h2 className="section-title">Requests requiring attention</h2>
@@ -183,7 +183,7 @@ export default function AdminDashboardPage() {
               />
             </section>
 
-            <section className="panel overflow-hidden">
+            <section className="panel min-w-0 overflow-hidden">
               <div className="eyebrow">User management</div>
               <h2 className="section-title">Staff and resident directory</h2>
               <p className="mt-3 max-w-[52ch] text-sm leading-6 text-civic-slate">

@@ -85,12 +85,12 @@ export function RequestDetailPanel({
   const availableTransitions = transitionMap[request.status];
 
   return (
-    <section className="panel self-start space-y-8">
+    <section className="panel min-w-0 self-start space-y-8">
       <div className="space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
           <div className="min-w-0">
             <div className="eyebrow">{request.requestCode}</div>
-            <h2 className="break-words text-[clamp(2rem,2.8vw,2.7rem)] font-semibold leading-tight text-civic-ink">
+            <h2 className="break-words text-[clamp(1.8rem,8vw,2.7rem)] font-semibold leading-tight text-civic-ink">
               {request.title}
             </h2>
             <div className="mt-2 text-sm text-civic-slate">
@@ -106,7 +106,7 @@ export function RequestDetailPanel({
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr),minmax(270px,0.95fr)]">
-        <div className="rounded-[1.5rem] border border-civic-ink/10 bg-civic-sand/55 p-6">
+        <div className="rounded-[1.5rem] border border-civic-ink/10 bg-civic-sand/55 p-5 sm:p-6">
           <div className="eyebrow">Issue</div>
           <p className="mt-3 text-sm leading-7 text-civic-slate">{request.description}</p>
           <div className="mt-5 grid gap-3 text-sm text-civic-slate">
@@ -133,13 +133,13 @@ export function RequestDetailPanel({
           </div>
         </div>
 
-        <div className="rounded-[1.5rem] border border-civic-ink/10 bg-white p-6">
+        <div className="rounded-[1.5rem] border border-civic-ink/10 bg-white p-5 sm:p-6">
           <div className="eyebrow">Images & resolution</div>
           {request.imageUrl ? (
             <img
               src={`${process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000"}${request.imageUrl}`}
               alt={request.title}
-              className="mt-4 h-48 w-full rounded-[1.25rem] object-cover"
+              className="mt-4 h-40 w-full rounded-[1.25rem] object-cover sm:h-48"
             />
           ) : (
             <div className="mt-4 rounded-[1.25rem] border border-dashed border-civic-ink/15 px-4 py-12 text-center text-sm text-civic-slate">
@@ -154,7 +154,7 @@ export function RequestDetailPanel({
 
       {onStatusChange && availableTransitions.length > 0 ? (
         <form
-          className="grid gap-4 rounded-[1.5rem] border border-civic-ink/10 bg-white p-6"
+          className="grid gap-4 rounded-[1.5rem] border border-civic-ink/10 bg-white p-5 sm:p-6"
           onSubmit={async (event) => {
             event.preventDefault();
             if (!nextStatus) return;
@@ -191,7 +191,7 @@ export function RequestDetailPanel({
                 placeholder="Document the fix, follow-up, or closure note"
               />
             </label>
-            <Button type="submit" disabled={!nextStatus || busy}>
+            <Button type="submit" disabled={!nextStatus || busy} className="w-full xl:w-auto">
               Update status
             </Button>
           </div>
@@ -200,7 +200,7 @@ export function RequestDetailPanel({
 
       {onAssign && (role === "admin" || role === "staff") ? (
         <form
-          className="grid gap-4 rounded-[1.5rem] border border-civic-ink/10 bg-white p-6"
+          className="grid gap-4 rounded-[1.5rem] border border-civic-ink/10 bg-white p-5 sm:p-6"
           onSubmit={async (event) => {
             event.preventDefault();
             if (!departmentId) return;
@@ -250,7 +250,12 @@ export function RequestDetailPanel({
                   ))}
               </select>
             </label>
-            <Button type="submit" variant="secondary" disabled={!departmentId || busy}>
+            <Button
+              type="submit"
+              variant="secondary"
+              disabled={!departmentId || busy}
+              className="w-full xl:w-auto"
+            >
               Apply routing
             </Button>
           </div>
@@ -259,7 +264,7 @@ export function RequestDetailPanel({
 
       {onComment ? (
         <form
-          className="space-y-4 rounded-[1.5rem] border border-civic-ink/10 bg-civic-sand/55 p-6"
+          className="space-y-4 rounded-[1.5rem] border border-civic-ink/10 bg-civic-sand/55 p-5 sm:p-6"
           onSubmit={async (event) => {
             event.preventDefault();
             if (!comment.trim()) return;
@@ -289,7 +294,7 @@ export function RequestDetailPanel({
                 type="file"
                 accept="image/*"
                 onChange={(event) => setCommentImage(event.target.files?.[0] ?? null)}
-                className="field max-w-full file:mr-4 file:rounded-full file:border-0 file:bg-civic-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white"
+                className="field max-w-full text-sm file:mr-3 file:mb-2 file:rounded-full file:border-0 file:bg-civic-ink file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white sm:file:mb-0 sm:file:mr-4"
               />
               {role !== "citizen" ? (
                 <label className="flex items-center gap-2 text-sm text-civic-slate">
@@ -302,7 +307,11 @@ export function RequestDetailPanel({
                 </label>
               ) : null}
             </div>
-            <Button type="submit" disabled={!comment.trim() || busy} className="lg:shrink-0">
+            <Button
+              type="submit"
+              disabled={!comment.trim() || busy}
+              className="w-full lg:shrink-0 lg:w-auto"
+            >
               Post update
             </Button>
           </div>
@@ -315,7 +324,7 @@ export function RequestDetailPanel({
           request.comments.map((entry) => (
             <article
               key={entry.id}
-              className="rounded-[1.5rem] border border-civic-ink/10 bg-white p-5"
+              className="rounded-[1.5rem] border border-civic-ink/10 bg-white p-4 sm:p-5"
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="font-semibold text-civic-ink">

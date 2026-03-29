@@ -110,8 +110,8 @@ export default function StaffDashboardPage() {
           ]}
         />
 
-        <div className="grid gap-8 xl:grid-cols-[0.92fr,1.08fr]">
-          <section className="panel space-y-5">
+        <div className="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)]">
+          <section className="panel min-w-0 space-y-5">
             <div className="flex flex-col gap-4">
               <div>
                 <div className="eyebrow">Department queue</div>

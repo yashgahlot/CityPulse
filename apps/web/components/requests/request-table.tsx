@@ -71,7 +71,7 @@ export function RequestTable({
 
   return (
     <div className="overflow-hidden rounded-[1.75rem] border border-civic-ink/10 bg-white">
-      <div className="flex items-center justify-between gap-3 border-b border-civic-ink/8 bg-civic-sand/55 px-5 py-4">
+      <div className="flex flex-col items-start justify-between gap-1 border-b border-civic-ink/8 bg-civic-sand/55 px-4 py-4 sm:flex-row sm:items-center sm:gap-3 sm:px-5">
         <div className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-civic-slate">
           Service queue
         </div>
@@ -91,18 +91,18 @@ export function RequestTable({
               type="button"
               onClick={() => onSelect?.(request)}
               className={cn(
-                "block w-full px-5 py-5 text-left transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-sea/35 focus-visible:ring-inset",
+                "block w-full px-4 py-4 text-left transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-civic-sea/35 focus-visible:ring-inset sm:px-5 sm:py-5",
                 isSelected
                   ? "bg-civic-sea/8"
                   : "bg-white hover:bg-civic-sand/35",
               )}
             >
-              <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4">
                 <div className="min-w-0 flex-1">
                   <div className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-civic-slate">
                     {request.requestCode}
                   </div>
-                  <div className="mt-2 break-words text-xl font-semibold leading-7 text-civic-ink">
+                  <div className="mt-2 break-words text-lg font-semibold leading-7 text-civic-ink sm:text-xl">
                     {request.title}
                   </div>
                 </div>
@@ -117,7 +117,7 @@ export function RequestTable({
                 {meta.map((item) => (
                   <div
                     key={`${request.id}-${item.label}`}
-                    className="rounded-[1.15rem] border border-civic-ink/8 bg-civic-sand/45 px-4 py-3"
+                    className="rounded-[1.15rem] border border-civic-ink/8 bg-civic-sand/45 px-3.5 py-3 sm:px-4"
                   >
                     <div className="text-[0.68rem] uppercase tracking-[0.16em] text-civic-slate/85">
                       {item.label}

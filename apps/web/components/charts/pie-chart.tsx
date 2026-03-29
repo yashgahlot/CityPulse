@@ -30,7 +30,7 @@ export function PieChart({ data }: { data: ChartDatum[] }) {
 
   return (
     <div className="space-y-6">
-      <svg viewBox="0 0 220 220" className="mx-auto h-52 w-52">
+      <svg viewBox="0 0 220 220" className="mx-auto h-44 w-44 sm:h-52 sm:w-52">
         {data.map((entry, index) => {
           const angle = (entry.value / total) * 360;
           const path = describeArc(110, 110, 90, currentAngle, currentAngle + angle);
@@ -57,7 +57,7 @@ export function PieChart({ data }: { data: ChartDatum[] }) {
           total items
         </text>
       </svg>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2">
         {data.map((entry, index) => (
           <div
             key={entry.label}
@@ -70,7 +70,7 @@ export function PieChart({ data }: { data: ChartDatum[] }) {
               />
               <span className="break-words">{entry.label}</span>
             </div>
-            <div className="font-semibold text-civic-ink">{entry.value}</div>
+            <div className="shrink-0 font-semibold text-civic-ink">{entry.value}</div>
           </div>
         ))}
       </div>

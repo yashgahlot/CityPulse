@@ -12,12 +12,12 @@ export function MetricBand({ items }: MetricBandProps) {
       {items.map((item) => (
         <div
           key={item.label}
-          className="rounded-[1.5rem] border border-civic-ink/8 bg-white/88 px-6 py-5 shadow-panel"
+          className="rounded-[1.5rem] border border-civic-ink/8 bg-white/88 px-5 py-4 shadow-panel sm:px-6 sm:py-5"
         >
           <div className="text-xs font-medium uppercase tracking-[0.18em] text-civic-slate">
             {item.label}
           </div>
-          <div className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-civic-ink">
+          <div className="mt-3 text-[1.9rem] font-semibold tracking-[-0.04em] text-civic-ink sm:mt-4 sm:text-3xl">
             {item.value}
           </div>
           {item.helper ? (

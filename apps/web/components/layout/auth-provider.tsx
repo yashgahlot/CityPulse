@@ -48,6 +48,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  useEffect(() => {
+    const handleExpiredAuth = () => {
+      clearAuthSession();
+      setToken(null);
+      setUser(null);
+    };
+
+    window.addEventListener("moms-auth-expired", handleExpiredAuth);
+
+    return () => {
+      window.removeEventListener("moms-auth-expired", handleExpiredAuth);
+    };
+  }, []);
+
   const updateSession = (payload: AuthResponse) => {
     persistAuthSession(payload);
     setToken(payload.token);

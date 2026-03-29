@@ -13,7 +13,7 @@ export function NotificationPanel({
 }: NotificationPanelProps) {
   return (
     <section className="panel self-start space-y-5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="eyebrow">Notifications</div>
           <h3 className="section-title">Latest workflow activity</h3>
@@ -30,7 +30,7 @@ export function NotificationPanel({
             key={notification.id}
             className="rounded-[1.5rem] border border-civic-ink/10 bg-civic-sand/50 p-5"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
                 <div className="text-sm font-semibold text-civic-ink">
                   {notification.title}
@@ -46,7 +46,7 @@ export function NotificationPanel({
                 <Button
                   variant="ghost"
                   onClick={() => onMarkRead(notification.id)}
-                  className="px-4 py-2 text-xs"
+                  className="w-full px-4 py-2 text-xs sm:w-auto"
                 >
                   Mark read
                 </Button>

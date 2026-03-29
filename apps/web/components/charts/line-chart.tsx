@@ -19,7 +19,7 @@ export function LineChart({ data }: { data: ChartDatum[] }) {
 
   return (
     <div className="space-y-3">
-      <svg viewBox={`0 0 ${width} ${height}`} className="h-44 w-full">
+      <svg viewBox={`0 0 ${width} ${height}`} className="h-36 w-full sm:h-44">
         <defs>
           <linearGradient id="line-fill" x1="0" x2="0" y1="0" y2="1">
             <stop offset="0%" stopColor="#0f766e" stopOpacity="0.18" />
@@ -58,9 +58,9 @@ export function LineChart({ data }: { data: ChartDatum[] }) {
         {data.map((point) => (
           <div
             key={point.label}
-            className="min-w-[72px] rounded-[1rem] bg-civic-sand/45 px-3 py-2"
+            className="min-w-[68px] rounded-[1rem] bg-civic-sand/45 px-3 py-2"
           >
-            <div>{point.label}</div>
+            <div className="break-words">{point.label}</div>
             <div className="mt-1 font-semibold text-civic-ink">{point.value}</div>
           </div>
         ))}

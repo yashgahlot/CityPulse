@@ -43,23 +43,23 @@ export function DashboardShell({
   if (!user) return null;
 
   return (
-    <div className="min-h-screen bg-[linear-gradient(180deg,#fcfaf6_0%,#f4eee4_100%)]">
-      <div className="mx-auto grid min-h-screen max-w-[1700px] lg:grid-cols-[300px,1fr]">
-        <aside className="relative overflow-hidden border-b border-civic-ink/10 bg-[linear-gradient(180deg,#0d2135_0%,#11283e_48%,#14344d_100%)] px-6 py-8 text-white lg:border-b-0 lg:border-r lg:border-white/8">
+    <div className="min-h-screen overflow-x-hidden bg-[linear-gradient(180deg,#fcfaf6_0%,#f4eee4_100%)]">
+      <div className="mx-auto grid min-h-screen max-w-[1700px] lg:grid-cols-[280px,1fr]">
+        <aside className="relative overflow-hidden border-b border-civic-ink/10 bg-[linear-gradient(180deg,#0d2135_0%,#11283e_48%,#14344d_100%)] px-4 py-5 text-white sm:px-6 sm:py-6 lg:border-b-0 lg:border-r lg:border-white/8 lg:px-6 lg:py-8">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(94,208,190,0.18),transparent_28%),radial-gradient(circle_at_bottom_right,rgba(255,255,255,0.08),transparent_32%)]" />
           <div className="relative z-10">
             <Link href={dashboardPath(user.role)} className="block">
               <div className="text-xs uppercase tracking-[0.18em] text-white/56">
                 Municipal OS
               </div>
-              <div className="mt-3 font-display text-[2.2rem] font-semibold leading-[1.02] tracking-[-0.04em]">
+              <div className="mt-2 font-display text-[1.8rem] font-semibold leading-[1.02] tracking-[-0.04em] sm:text-[1.95rem] lg:mt-3 lg:text-[2.2rem]">
                 CityPulse
               </div>
-              <div className="mt-3 max-w-xs text-sm leading-6 text-white/68">
+              <div className="mt-2 max-w-md text-sm leading-6 text-white/68 lg:mt-3 lg:max-w-xs">
                 Internal coordination for resident issues, field operations, and citywide oversight.
               </div>
             </Link>
-            <nav className="mt-10 space-y-2">
+            <nav className="mt-6 grid grid-cols-3 gap-2 lg:mt-10 lg:block lg:space-y-2">
               {navByRole[user.role].map((item) => (
                 <Link
                   key={item.href}
@@ -68,13 +68,13 @@ export function DashboardShell({
                     pathname === item.href
                       ? "bg-white text-civic-ink shadow-[0_14px_28px_rgba(6,16,26,0.22)]"
                       : "text-white/76 hover:bg-white/10 hover:text-white"
-                  }`}
+                  } text-center lg:text-left`}
                 >
                   {item.label}
                 </Link>
               ))}
             </nav>
-            <div className="mt-10 rounded-[1.6rem] border border-white/12 bg-white/8 p-5 backdrop-blur-sm">
+            <div className="mt-6 rounded-[1.6rem] border border-white/12 bg-white/8 p-4 backdrop-blur-sm sm:p-5 lg:mt-10">
               <div className="text-xs uppercase tracking-[0.16em] text-white/56">Signed in</div>
               <div className="mt-3 flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/14 font-semibold">
@@ -102,15 +102,15 @@ export function DashboardShell({
           </div>
         </aside>
 
-        <main className="relative overflow-hidden px-5 py-6 md:px-8 lg:px-12 lg:py-8">
+        <main className="relative min-w-0 overflow-hidden px-4 py-5 sm:px-5 sm:py-6 md:px-8 lg:px-12 lg:py-8">
           <div className="absolute inset-x-0 top-0 h-64 bg-[radial-gradient(circle_at_top,rgba(111,171,212,0.08),transparent_62%)]" />
-          <header className="relative mb-10 flex flex-col gap-3 border-b border-civic-ink/10 pb-8 md:flex-row md:items-end md:justify-between">
+          <header className="relative mb-8 flex flex-col gap-3 border-b border-civic-ink/10 pb-6 md:mb-10 md:flex-row md:items-end md:justify-between md:pb-8">
             <div>
               <div className="eyebrow">Workspace</div>
-              <h1 className="mt-2 font-display text-[clamp(2.4rem,3.6vw,3.35rem)] font-semibold tracking-[-0.05em] text-civic-ink">
+              <h1 className="mt-2 font-display text-[clamp(2rem,8vw,3.35rem)] font-semibold tracking-[-0.05em] text-civic-ink">
                 {title}
               </h1>
-              <p className="mt-3 max-w-3xl text-sm leading-7 text-civic-slate">
+              <p className="mt-3 max-w-3xl text-sm leading-6 text-civic-slate md:leading-7">
                 {subtitle}
               </p>
             </div>

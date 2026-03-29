@@ -85,6 +85,11 @@ export async function apiFetch<T>(
   const payload = await response.json().catch(() => null);
 
   if (!response.ok) {
+    if (response.status === 401 && typeof window !== "undefined") {
+      clearAuthSession();
+      window.dispatchEvent(new Event("moms-auth-expired"));
+    }
+
     throw new ApiError(
       payload?.message ?? "Request failed",
       response.status,
