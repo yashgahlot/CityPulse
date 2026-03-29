@@ -18,6 +18,11 @@ const resolveUploadDir = () => {
   return path.resolve(process.cwd(), configuredDir);
 };
 
+const normalizeOrigin = (value: string | undefined, fallback: string) => {
+  const normalized = (value ?? fallback).trim();
+  return normalized.replace(/\/+$/, "");
+};
+
 export const env = {
   nodeEnv: process.env.NODE_ENV ?? "development",
   port: Number(process.env.PORT ?? 4000),
@@ -26,6 +31,6 @@ export const env = {
     "postgresql://moms_user:moms_password@localhost:5432/moms",
   jwtSecret: process.env.JWT_SECRET ?? "change-this-secret",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN ?? "8h",
-  frontendUrl: process.env.FRONTEND_URL ?? "http://localhost:3000",
+  frontendUrl: normalizeOrigin(process.env.FRONTEND_URL, "http://localhost:3000"),
   uploadDir: resolveUploadDir(),
 };
